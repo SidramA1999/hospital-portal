@@ -355,6 +355,115 @@ body{
 .event-chip .ec-date{ color:var(--ink-soft); font-family:var(--font-mono); font-size:12px; }
 .event-chip button{ border:none; background:none; color:var(--danger); cursor:pointer; font-size:14px; padding:2px 6px; }
 
+/* =========================================================
+   STUDENT WORKFLOW — expandable batch cards, tabs, smart button
+========================================================= */
+:root{ --info-bg:#dbeafe; --info-ink:#1d4ed8; }
+:root.dark{ --info-bg:rgba(59,130,246,0.18); --info-ink:#93c5fd; }
+
+.wf-add-btn{
+  border:1px solid var(--secondary); background:rgba(45,106,79,.08); color:var(--secondary); font-family:inherit;
+  font-weight:800; font-size:12px; padding:8px 13px; border-radius:100px; cursor:pointer; white-space:nowrap; transition:.15s;
+  min-height:auto; min-width:auto;
+}
+.wf-add-btn:hover{ background:var(--secondary); color:#fff; }
+.as-photo{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.as-photo-preview{
+  width:72px; height:72px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(18,39,30,.06) center/cover no-repeat; font-size:28px; border:2px dashed var(--line);
+}
+.as-photo-preview.has-photo{ border:2px solid var(--accent); font-size:0; }
+.as-photo-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.as-photo-actions small{ color:var(--ink-soft); font-size:11.5px; flex-basis:100%; }
+.flash-highlight{ animation:flashHL 1.6s ease; }
+@keyframes flashHL{ 0%,100%{ box-shadow:0 0 0 0 rgba(207,159,69,0); } 25%{ box-shadow:0 0 0 5px rgba(207,159,69,.55); } }
+.wf-batch{ margin-bottom:14px; overflow:hidden; padding:0; }
+.wf-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px; cursor:pointer; flex-wrap:wrap; }
+.wf-sub{ font-size:12px; color:var(--ink-soft); margin-top:3px; }
+.wf-filter{ padding:14px 18px; margin-bottom:14px; }
+.wf-filter-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.wf-filter-row .input{ flex:0 1 220px; min-width:150px; }
+.wf-filter-label{ display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:13px; }
+.wf-filter-label svg{ width:16px; height:16px; }
+.wf-filter-count{ font-size:12px; color:var(--ink-soft); font-weight:700; margin-left:auto; }
+.wf-filter-hint{ margin:10px 0 0; font-size:12px; color:var(--ink-soft); }
+.wf-batch.is-ended .batch-title{ opacity:.85; }
+.wf-total-hint{ margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(127,184,133,.14); font-size:12.5px; text-align:left; }
+.wf-occ{ height:4px; border-radius:10px; background:rgba(18,39,30,.10); overflow:hidden; margin-top:8px; max-width:280px; }
+.wf-occ > span{ display:block; height:100%; background:linear-gradient(90deg, var(--secondary), var(--accent)); transition:width .8s ease-out; }
+.wf-occ > span.full{ background:linear-gradient(90deg, #ef6f7c, #d62839); }
+.wf-head-right{ display:flex; align-items:center; gap:12px; }
+.wf-kpi{ font-size:11.5px; font-weight:800; padding:4px 11px; border-radius:100px; }
+.wf-kpi.p{ background:var(--warn-bg); color:var(--warn-ink); }
+.wf-kpi.a{ background:var(--ok-bg); color:var(--ok-ink); }
+.wf-kpi.c{ background:var(--info-bg); color:var(--info-ink); }
+.wf-chev{ display:inline-flex; transition:.2s; color:var(--ink-soft); }
+.wf-chev.open{ transform:rotate(180deg); }
+.wf-panel{ display:none; border-top:1px solid var(--line); }
+.wf-panel.open{ display:block; }
+
+.wf-tabs{ display:flex; gap:4px; padding:10px 14px 0; overflow-x:auto; }
+.wf-tab{
+  font-family:inherit; font-weight:700; font-size:12.5px; padding:9px 16px; border:none; cursor:pointer;
+  border-radius:100px 100px 0 0; background:transparent; color:var(--ink-soft); white-space:nowrap; min-height:auto; min-width:auto;
+}
+.wf-tab.active{ background:rgba(127,184,133,0.14); color:var(--ink); }
+.wf-list{ padding:12px 14px 16px; background:rgba(127,184,133,0.08); }
+
+.wf-row{
+  display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.75); border:1px solid var(--line);
+  border-radius:14px; padding:11px 14px; margin-bottom:8px; flex-wrap:wrap;
+}
+:root.dark .wf-row{ background:rgba(255,255,255,.04); }
+.wf-avatar{
+  width:38px; height:38px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg, var(--secondary), var(--primary)); color:#fff; font-weight:800; font-size:14px;
+}
+.wf-rinfo{ flex:1; min-width:150px; }
+.wf-rname{ font-weight:700; font-size:13.5px; }
+.wf-rmeta{ font-size:11.5px; color:var(--ink-soft); font-family:var(--font-mono); margin-top:2px; }
+.wf-pill{ font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:100px; margin-left:6px; display:inline-block; }
+.wf-pill.p{ background:var(--warn-bg); color:var(--warn-ink); }
+.wf-pill.a{ background:var(--ok-bg); color:var(--ok-ink); }
+.wf-pill.c{ background:var(--info-bg); color:var(--info-ink); }
+.wf-actions{ display:flex; gap:6px; flex-wrap:wrap; }
+.wf-btn{ border:none; border-radius:100px; font-family:inherit; font-weight:700; font-size:12px; padding:9px 14px; cursor:pointer; white-space:nowrap; min-height:auto; min-width:auto; }
+.wf-btn.smart{ color:#fff; box-shadow:var(--shadow-1); }
+.wf-btn.smart.p{ background:linear-gradient(160deg, #f0ad4e, #a15c00); }
+.wf-btn.smart.a{ background:linear-gradient(160deg, #52b788, #1b5e3a); }
+.wf-btn.smart.c{ background:linear-gradient(160deg, var(--accent), #a9792f); }
+.wf-btn.ghost{ background:rgba(255,255,255,.7); border:1px solid var(--line); color:var(--ink); }
+.wf-btn:hover{ transform:translateY(-1px); }
+.wf-empty{ padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+
+@media (max-width:640px){
+  .wf-actions{ width:100%; }
+  .wf-actions .wf-btn{ flex:1; text-align:center; }
+  .wf-head-right{ width:100%; justify-content:space-between; }
+}
+
+/* Profile drawer — right side panel on desktop, full-width sheet on mobile */
+.wf-scrim{ position:fixed; inset:0; background:rgba(8,16,12,.45); opacity:0; pointer-events:none; transition:.25s; z-index:140; }
+.wf-scrim.show{ opacity:1; pointer-events:auto; }
+.wf-drawer{
+  position:fixed; top:0; right:0; bottom:0; width:380px; max-width:94vw; background:var(--bg); z-index:150;
+  box-shadow:-12px 0 40px rgba(0,0,0,.25); transform:translateX(105%); transition:.3s; overflow-y:auto;
+}
+.wf-drawer.open{ transform:translateX(0); }
+.wf-dhead{ background:linear-gradient(160deg, var(--primary), #061c14); color:#fff; padding:24px 20px; text-align:center; position:relative; }
+.wf-dclose{ position:absolute; top:14px; right:14px; background:rgba(255,255,255,.15); border:none; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer; min-height:auto; min-width:auto; }
+.wf-dphoto{ width:78px; height:78px; border-radius:50%; margin:0 auto 10px; background:linear-gradient(160deg, var(--accent), #e8c877) center/cover; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:24px; color:#1c2b1f; border:3px solid rgba(255,255,255,.4); }
+.wf-dname{ font-family:var(--font-display); font-size:18px; font-weight:600; }
+.wf-dsec{ padding:16px 20px; border-bottom:1px solid var(--line); }
+.wf-dsec h4{ font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--secondary); margin:0 0 10px; }
+.wf-dgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:12.5px; }
+.wf-dgrid span{ display:block; color:var(--ink-soft); font-size:10.5px; margin-bottom:2px; }
+.wf-dgrid b{ font-weight:700; word-break:break-word; }
+.wf-proof{ display:flex; align-items:center; justify-content:center; height:90px; margin-top:10px; border-radius:12px; background:rgba(18,39,30,.06) center/cover; color:var(--ink-soft); font-size:12px; text-decoration:none; font-weight:700; }
+.wf-cert-btn{ width:100%; padding:13px; border:none; border-radius:100px; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; background:linear-gradient(160deg, var(--accent), #a9792f); color:#fff; }
+.wf-emailbox{ margin-top:12px; text-align:center; font-size:12px; color:var(--ink-soft); }
+.wf-cert-btn:disabled{ background:rgba(18,39,30,.12); color:var(--ink-soft); cursor:not-allowed; }
+
 .star-toggle{
   position:absolute; top:8px; right:8px; z-index:2;
   width:34px; height:34px; border-radius:50%; border:none; cursor:pointer;
@@ -407,7 +516,7 @@ body{
       </div>
     </div>
     <div class="nav-right">
-      <button class="nav-icon-btn" id="notifBtn" aria-label="Notifications"><i data-feather="bell"></i><span class="badge-dot">3</span></button>
+      <button class="nav-icon-btn" id="notifBtn" aria-label="Notifications"><i data-feather="bell"></i><span class="badge-dot" id="notifBadge" style="display:none;">0</span></button>
       <button class="nav-icon-btn" id="darkToggle" aria-label="Toggle dark mode"><i data-feather="moon"></i></button>
       <div class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Profile menu">
         <div class="avatar" aria-hidden="true"></div>
@@ -448,7 +557,7 @@ body{
         </div>
         <div class="kpi">
           <div class="kpi-head"><div class="icon"><i data-feather="calendar"></i></div><div class="label">Batches</div></div>
-          <div class="value" data-counter="{{ batches|length|default(0) }}">0</div>
+          <div class="value" data-counter="{{ batches|rejectattr('has_ended')|list|length }}">0</div>
           <canvas class="spark" width="100" height="30" aria-hidden="true"></canvas>
         </div>
         <div class="kpi">
@@ -493,27 +602,9 @@ body{
         <form action="/add_batch" method="POST" class="form-row">
           <div class="form-field"><label for="f-start">Start date</label><input id="f-start" type="date" name="start_date" required class="input" aria-label="Start date"></div>
           <div class="form-field"><label for="f-end">End date</label><input id="f-end" type="date" name="end_date" required class="input" aria-label="End date"></div>
-          <div class="form-field">
-    <label for="f-male">Male Seats</label>
-    <input
-        id="f-male"
-        type="number"
-        name="male_capacity"
-        value="3"
-        required
-        class="input">
-</div>
-
-<div class="form-field">
-    <label for="f-female">Female Seats</label>
-    <input
-        id="f-female"
-        type="number"
-        name="female_capacity"
-        value="3"
-        required
-        class="input">
-</div>
+          <div class="form-field"><label for="f-male">♂ Male seats</label><input id="f-male" type="number" name="male_capacity" min="0" max="100" value="3" required class="input" aria-label="Male capacity" style="max-width:130px;"></div>
+          <div class="form-field"><label for="f-female">♀ Female seats</label><input id="f-female" type="number" name="female_capacity" min="0" max="100" value="3" required class="input" aria-label="Female capacity" style="max-width:130px;"></div>
+          <div class="form-field"><label>Total</label><div id="f-total" class="input" style="background:rgba(18,39,30,.05); font-weight:800; max-width:90px; display:flex; align-items:center;">6</div></div>
           <button class="btn btn-blue" type="submit" style="align-self:flex-end;"><i data-feather="plus"></i> Add Batch</button>
         </form>
       </div>
@@ -529,123 +620,199 @@ body{
       </div>
     </section>
 
-    <section class="page-section" id="batches">
-
-  <div class="section-title">Batches</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;">
- 
-  <select id="yearFilter" class="input" style="max-width:180px;">
-    <option value="all">All Years</option>
- 
-    {% set years = [] %}
-    {% for b in batches %}
-      {% set yr = b.start_date[:4] %}
-      {% if yr not in years %}
-        {% set _ = years.append(yr) %}
-        <option value="{{ yr }}">{{ yr }}</option>
-      {% endif %}
-    {% endfor %}
-  </select>
- 
-  <select id="monthFilter" class="input" style="max-width:180px;">
-    <option value="all">All Months</option>
-    <option value="01">January</option>
-    <option value="02">February</option>
-    <option value="03">March</option>
-    <option value="04">April</option>
-    <option value="05">May</option>
-    <option value="06">June</option>
-    <option value="07">July</option>
-    <option value="08">August</option>
-    <option value="09">September</option>
-    <option value="10">October</option>
-    <option value="11">November</option>
-    <option value="12">December</option>
-  </select>
- 
-</div>
-
-  <div style="margin-bottom:15px;">
-  
+{% macro wf_row(s, b, status) %}
+<div class="wf-row">
+  <div class="wf-avatar">{{ (s.name or '?')[0]|upper }}</div>
+  <div class="wf-rinfo">
+    <div class="wf-rname">{{ s.name or '—' }} <span class="wf-pill {{ 'p' if status == 'pending' else 'a' if status == 'approved' else 'c' }}">{{ status|capitalize }}</span></div>
+    <div class="wf-rmeta">Seat {{ s.seat or '—' }}{% if status == 'completed' and s.payment_status == 'Paid' %} · 🏆 Cert Ready{% endif %}</div>
   </div>
+  <div class="wf-actions">
+    {% if status == 'pending' %}
+      <button type="button" class="wf-btn smart p" onclick="smartAction({{ s.id }}, 'pending', {{ b.id }})">Next Step → Approve</button>
+    {% elif status == 'approved' %}
+      <button type="button" class="wf-btn smart a" onclick="smartAction({{ s.id }}, 'approved', {{ b.id }})">Next Step → Mark Complete</button>
+    {% else %}
+      <button type="button" class="wf-btn smart c" onclick="smartAction({{ s.id }}, 'completed', {{ b.id }})">Next Step → Generate Certificate</button>
+    {% endif %}
+    <button type="button" class="wf-btn ghost" onclick="openProfileDrawer(this)"
+      data-id="{{ s.id }}" data-status="{{ status }}"
+      data-name="{{ s.name or '' }}" data-gender="{{ s.gender or '' }}" data-email="{{ s.email or '' }}" data-phone="{{ s.phone or '' }}"
+      data-dob="{{ s.dob or '' }}" data-age="{{ s.age or '' }}" data-gender="{{ s.gender or '' }}"
+      data-college="{{ s.college or '' }}" data-place="{{ s.place or '' }}" data-district="{{ s.district or '' }}"
+      data-state="{{ s.state or '' }}" data-pincode="{{ s.pincode or '' }}"
+      data-batch-dates="{{ b.start_display }} → {{ b.end_display }}" data-seat="{{ s.seat or '' }}"
+      data-reporting="{{ b.start_display }}" data-duration="{{ b.duration_days }} days"
+      data-txn="{{ s.transaction_id or '' }}" data-payment-status="{{ s.payment_status or '' }}"
+      data-proof="{{ media_url(s.payment_proof, 'proof') }}"
+      data-photo="{{ media_url(s.photo, 'photo') }}"
+      data-has-email="{{ '1' if s.email else '' }}"
+      data-emailed="{{ s.cert_emailed_at|ist if s.cert_emailed_at else '' }}">View Profile</button>
+  </div>
+</div>
+{% endmacro %}
 
-  <p class="section-sub">Manage active and upcoming training batches.</p>
+    <section class="page-section" id="batches">
+      <div class="section-title">Batches</div>
+      <p class="section-sub">Expand a batch to move students through Pending → Approved → Completed with one click each — no separate pages.</p>
 
-      <div class="batch-cards">
-        {% set batch_list = batches|default([]) %}
-        {% for b in batch_list %}
-          {% set cap = (b.capacity|default(0)) or 0 %}
-          {% set filled = (b.filled_slots|default(0)) or 0 %}
-          {% set remaining = (cap - filled) if cap > 0 else 0 %}
-          {% set pct = ((filled / cap * 100) | round(0, 'floor')) if cap > 0 else 0 %}
-          <div class="batch-card card glass"data-batch-id="{{ b.id|default('') }}"data-year="{{ b.start_date[:4] }}"data-month="{{ b.start_date[5:7] }}">
-            <div class="batch-head">
-              <div class="batch-title">{{ b.start_display|default('—') }} → {{ b.end_display|default('—') }}</div>
-              <div class="menu">
+      {% set batch_list = batches|default([]) %}
+
+      <!-- Browse any period. Default = running, upcoming and recently ended batches;
+           choose a year (and month) to open older ones with the same workflow cards. -->
+      <div class="card glass wf-filter">
+        <div class="wf-filter-row">
+          <span class="wf-filter-label"><i data-feather="clock"></i> Show</span>
+          <select id="bfYear" class="input" aria-label="Year">
+            <option value="">Current &amp; recent batches</option>
+            {% for y in batch_years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+          </select>
+          <select id="bfMonth" class="input" aria-label="Month" disabled>
+            <option value="">All months</option>
+            {% for n, name in [(1,'January'),(2,'February'),(3,'March'),(4,'April'),(5,'May'),(6,'June'),(7,'July'),(8,'August'),(9,'September'),(10,'October'),(11,'November'),(12,'December')] %}<option value="{{ n }}">{{ name }}</option>{% endfor %}
+          </select>
+          <button type="button" class="btn btn-ghost" id="bfReset" style="display:none;">↩ Back to current</button>
+          <span class="wf-filter-count" id="bfCount"></span>
+        </div>
+        <p class="wf-filter-hint">Batches are listed by the month they <b>start</b>. Batches that ended more than 30 days ago live here; students in them keep their full profile, payment proof and certificate.</p>
+      </div>
+      <div class="empty-state card glass" id="bfEmpty" style="display:none;"><i data-feather="calendar"></i><span id="bfEmptyText">No batches found for that period.</span></div>
+
+      {% for b in batch_list %}
+      {% set cap = b.capacity %}
+      {% set filled = b.filled_slots %}
+      {% set taken = filled %}
+      {% set occ = ((taken / cap * 100) | round(0, 'floor')) if cap > 0 else 0 %}
+      {% set pending = b.pending_students|default([]) %}
+      {% set approved = b.approved_students|default([]) %}
+      {% set completed = b.completed_students|default([]) %}
+
+        <div class="wf-batch card glass{% if b.has_ended %} is-ended{% endif %}" data-batch-id="{{ b.id }}"
+             data-cap="{{ cap }}" data-filled="{{ filled }}" data-male-left="{{ b.male_left }}" data-female-left="{{ b.female_left }}"
+             data-ended="{{ 1 if b.has_ended else 0 }}" data-history="{{ 1 if b.in_history else 0 }}" data-year="{{ b.year }}" data-month="{{ b.month }}"
+             data-start="{{ b.start_date }}" data-end="{{ b.end_date }}" data-male-cap="{{ b.SEATS_PER_GENDER}}" data-female-cap="{{ b.SEATS_PER_GENDER}}"
+             data-male-taken="{{ b.male_taken }}" data-female-taken="{{ b.female_taken }}"{% if b.in_history %} style="display:none;"{% endif %}>
+          <div class="wf-head" onclick="toggleBatchPanel({{ b.id }})">
+            <div>
+              <div class="batch-title">📅 {{ b.start_display|default('—') }} → {{ b.end_display|default('—') }}</div>
+              <div class="wf-sub">Capacity {{ cap }} (♂ {{ b.SEATS_PER_GENDER}} · ♀ {{ b.SEATS_PER_GENDER}}) · Filled {{ filled }} · ♂ {{ b.male_left }} left · ♀ {{ b.female_left }} left{% if b.has_ended %} · 🏁 Ended{% endif %}{% if not b.is_active %} · 🚫 Blocked{% endif %}</div>
+              <div class="wf-occ" title="{{ occ|int }}% of regular seats filled"><span class="{{ 'full' if occ >= 100 else '' }}" style="width:{{ [occ, 100]|min|int }}%"></span></div>
+            </div>
+            <div class="wf-head-right">
+              <div class="kpi-row">
+                <span class="wf-kpi p">🟡 {{ pending|length }}</span>
+                <span class="wf-kpi a">🟢 {{ approved|length }}</span>
+                <span class="wf-kpi c">🔵 {{ completed|length }}</span>
+              </div>
+              {% if not b.has_ended %}<button type="button" class="wf-add-btn" title="Add a student to this batch"
+                      onclick="event.stopPropagation(); addStudentToBatch({{ b.id }});">＋ Student</button>{% endif %}
+              <div class="menu" onclick="event.stopPropagation();">
                 <button class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Batch actions"><i data-feather="more-horizontal"></i></button>
                 <div class="menu-list" role="menu" aria-label="Batch actions">
-                  <button type="button" onclick="openEditBatchModal({{ b.id|default(0) }})"><i data-feather="edit-2"></i> Edit</button>
+                  {% if not b.has_ended %}<button type="button" onclick="addStudentToBatch({{ b.id }})"><i data-feather="user-plus"></i> Add student here</button>{% endif %}
+                  <button type="button" onclick="openEnrolledPopup({{ b.id }})"><i data-feather="users"></i> Enrolled students</button>
+                  <button type="button" onclick="openEditBatchModal({{ b.id|default(0) }})"><i data-feather="edit-2"></i> Edit dates &amp; seats</button>
                   <button type="button" onclick="window.location='/toggle_batch/{{ b.id }}'">{% if b.is_active == True %}🚫 Block Batch{% else %}✅ Unblock Batch{% endif %}</button>
                   <button type="button" onclick="deleteBatch({{ b.id|default(0) }})"><i data-feather="trash-2"></i> Delete</button>
                 </div>
               </div>
+              <span class="wf-chev" id="chev-{{ b.id }}"><i data-feather="chevron-down"></i></span>
             </div>
-
-            <div class="badges">
-              {% if b.is_active %}
-                <span class="badge open">✅ Active</span>
-              {% else %}
-                <span class="badge full">🚫 Block</span>
-              {% endif %}
-
-              {% if cap > 0 and filled < cap %}
-                <span class="badge open">✅ Open</span>
-                {% if remaining <= 2 %}<span class="badge warn">⚠ Few seats left</span>{% endif %}
-              {% elif cap > 0 %}
-                <span class="badge full">❌ Full</span>
-              {% else %}
-                <span class="badge warn">— Capacity not set</span>
-              {% endif %}
-            </div>
-
-            <div class="batch-meta">
-              <div>Slots: <b>{{ filled }}</b> / {{ cap }}</div>
-              <div>
-    Male:
-    <b>{{ b.male_capacity }}</b>
-</div>
-
-<div>
-    Female:
-    <b>{{ b.female_capacity }}</b>
-</div>
-              <div>Remaining: <b>{{ remaining }}</b></div>
-            </div>
-
-            <div class="progress-row" aria-label="Occupancy">
-              <div class="progress" aria-hidden="true"><span data-progress="{{ pct }}"></span></div>
-              <div style="min-width:44px; text-align:right; font-family:var(--font-mono); font-size:13px;">{{ pct }}%</div>
-            </div>
-
-            <button type="button" class="btn btn-ghost view-students-btn">
-              <i data-feather="users"></i> View Enrolled Students
-            </button>
           </div>
-        {% else %}
-          <div class="empty-state card glass">
-            <i data-feather="calendar"></i>
-            No batches yet — create one above using the "Create Batch" form to get started.
+
+          <div class="wf-panel" id="panel-{{ b.id }}">
+            <div class="wf-tabs">
+              <button class="wf-tab active" data-batch="{{ b.id }}" data-tab="pending" onclick="showBatchTab({{ b.id }}, 'pending')">Pending ({{ pending|length }})</button>
+              <button class="wf-tab" data-batch="{{ b.id }}" data-tab="approved" onclick="showBatchTab({{ b.id }}, 'approved')">Approved ({{ approved|length }})</button>
+              <button class="wf-tab" data-batch="{{ b.id }}" data-tab="completed" onclick="showBatchTab({{ b.id }}, 'completed')">Completed ({{ completed|length }})</button>
+            </div>
+
+            <div class="wf-list">
+              <div class="wf-tab-content" data-batch="{{ b.id }}" data-content="pending">
+                {% for s in pending %}
+                  {{ wf_row(s, b, 'pending') }}
+                {% else %}
+                  <div class="wf-empty">No pending students.</div>
+                {% endfor %}
+              </div>
+              <div class="wf-tab-content" data-batch="{{ b.id }}" data-content="approved" style="display:none;">
+                {% for s in approved %}
+                  {{ wf_row(s, b, 'approved') }}
+                {% else %}
+                  <div class="wf-empty">No approved students yet.</div>
+                {% endfor %}
+              </div>
+              <div class="wf-tab-content" data-batch="{{ b.id }}" data-content="completed" style="display:none;">
+                {% for s in completed %}
+                  {{ wf_row(s, b, 'completed') }}
+                {% else %}
+                  <div class="wf-empty">No completed students yet.</div>
+                {% endfor %}
+              </div>
+            </div>
           </div>
-        {% endfor %}
-      </div>
+        </div>
+      {% endfor %}
     </section>
+
+    <!-- Shared profile drawer — one instance, populated from whichever
+         student row was clicked (data-* attributes on the row's button) -->
+    <div class="wf-scrim" id="wfScrim" onclick="closeProfileDrawer()"></div>
+    <div class="wf-drawer" id="wfDrawer">
+      <div class="wf-dhead">
+        <button class="wf-dclose" onclick="closeProfileDrawer()">✕</button>
+        <div class="wf-dphoto" id="wfPhoto">—</div>
+        <div class="wf-dname" id="wfName">—</div>
+        <span class="wf-pill" id="wfPill" style="margin-top:6px; display:inline-block;">—</span>
+      </div>
+      <div class="wf-dsec"><h4>Personal</h4>
+        <div class="wf-dgrid">
+          <div><span>Email</span><b id="wfEmail">—</b></div>
+          <div><span>Phone</span><b id="wfPhone">—</b></div>
+          <div><span>DOB</span><b id="wfDob">—</b></div>
+          <div><span>Age</span><b id="wfAge">—</b></div>
+          <div><span>Gender</span><b id="wfGender">—</b></div>
+          <div><span>College</span><b id="wfCollege">—</b></div>
+        </div>
+      </div>
+      <div class="wf-dsec"><h4>Address</h4>
+        <div class="wf-dgrid">
+          <div><span>Place</span><b id="wfPlace">—</b></div>
+          <div><span>District</span><b id="wfDistrict">—</b></div>
+          <div><span>State</span><b id="wfState">—</b></div>
+          <div><span>Pincode</span><b id="wfPincode">—</b></div>
+        </div>
+      </div>
+      <div class="wf-dsec"><h4>Training</h4>
+        <div class="wf-dgrid">
+          <div><span>Batch</span><b id="wfBatchDates">—</b></div>
+          <div><span>Seat</span><b id="wfSeat">—</b></div>
+          <div><span>Reporting</span><b id="wfReporting">—</b></div>
+          <div><span>Duration</span><b id="wfDuration">—</b></div>
+        </div>
+      </div>
+      <div class="wf-dsec"><h4>Payment</h4>
+        <div class="wf-dgrid">
+          <div><span>Txn ID</span><b id="wfTxn">—</b></div>
+          <div><span>Status</span><span class="wf-pill" id="wfPayStatus">—</span></div>
+        </div>
+        <a class="wf-proof" id="wfProofLink" href="#" target="_blank">📎 No payment proof on file</a>
+      </div>
+      <div class="wf-dsec" style="border-bottom:none;"><h4>Certificate</h4>
+        <button class="wf-cert-btn" id="wfCertBtn">Generate Certificate</button>
+        <div class="wf-emailbox" id="wfEmailBox" style="display:none;">
+          <div id="wfEmailStatus"></div>
+          <button type="button" class="wf-btn ghost" id="wfEmailBtn" style="margin-top:8px;">✉️ Email certificate to student</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ADD STUDENT MANUALLY (walk-ins / overflow beyond a full batch) -->
     <section class="page-section" id="add-student">
       <div class="section-title">Add Student to Batch</div>
       <p class="section-sub">For walk-in or extra trainees who show up even after a batch is already full online. They get their own seat label (e.g. MX1, FX1) so they never collide with the normal seats.</p>
 
-      <form action="/admin/add_student" method="POST" id="addStudentForm">
+      <form action="/admin/add_student" method="POST" enctype="multipart/form-data" id="addStudentForm">
 
         <div class="card glass" style="padding:18px; margin-bottom:14px;">
           <h3 style="margin-bottom:14px;"><i data-feather="user"></i> Personal Details</h3>
@@ -660,6 +827,18 @@ body{
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
+            </div>
+            <div class="form-field as-full">
+              <label>Student Photo <span style="font-weight:500;">(optional — appears on their certificate)</span></label>
+              <div class="as-photo">
+                <div class="as-photo-preview" id="asPhotoPreview">👤</div>
+                <div class="as-photo-actions">
+                  <input type="file" name="student_photo" id="asPhoto" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                  <button type="button" class="btn btn-ghost" id="asPhotoPick"><i data-feather="camera"></i> Choose photo</button>
+                  <button type="button" class="btn btn-ghost" id="asPhotoClear" style="display:none;">Remove</button>
+                  <small id="asPhotoName">JPG, PNG or WEBP · max 5 MB</small>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -684,11 +863,18 @@ body{
           <div class="as-grid">
             <div class="form-field">
               <label>Batch (any, even full ones)</label>
-              <select name="batch_id" class="input" required>
+              <select name="batch_id" id="asBatch" class="input" required>
                 <option value="">Select batch</option>
-                {% for b in batches|default([]) %}
+                <optgroup label="Current &amp; upcoming">
+                {% for b in batches if not b.has_ended %}
                 <option value="{{ b.id }}">{{ b.start_display|default(b.start_date, true) }} → {{ b.end_display|default(b.end_date, true) }}</option>
                 {% endfor %}
+                </optgroup>
+                <optgroup label="Ended batches">
+                {% for b in batches if b.has_ended %}
+                <option value="{{ b.id }}">{{ b.start_display|default(b.start_date, true) }} → {{ b.end_display|default(b.end_date, true) }} (ended)</option>
+                {% endfor %}
+                </optgroup>
               </select>
             </div>
             <div class="form-field">
@@ -717,6 +903,7 @@ body{
             <button class="month-chip" data-media-filter="photo" type="button">Photos</button>
             <button class="month-chip" data-media-filter="video" type="button">Videos</button>
             <button class="month-chip" data-media-filter="featured" type="button">Featured</button>
+            <button class="month-chip" data-media-filter="uncategorized" type="button">⚠️ Uncategorized</button>
             <button class="month-chip" data-media-filter="archived" type="button">Archived</button>
           </div>
           <button class="btn btn-green" type="button" onclick="openAddMediaModal()"><i data-feather="plus"></i> Add Media</button>
@@ -740,7 +927,7 @@ body{
             {% if m.media_type == 'youtube' %}
               <div style="width:100%; height:100%; background:#111;"></div>
             {% else %}
-              <img src="{{ url_for('static', filename='gallery/' + (m.thumbnail or m.image or '')) }}"
+              <img src="{{ media_url(m.thumbnail or m.image, 'gallery', 500) }}"
                    style="width:100%; height:100%; object-fit:cover;" alt="{{ m.title }}">
             {% endif %}
 
@@ -827,6 +1014,7 @@ body{
       {% for e in events|default([]) %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
     </template>
     <script id="galleryTaxonomyData" type="application/json">{{ taxonomy_json|safe }}</script>
+    <script id="notifData" type="application/json">{{ notif_json|safe }}</script>
 
     <!-- CERTIFICATE TOOLS -->
     <section class="page-section" id="certificates">
@@ -856,7 +1044,8 @@ body{
     </section>
 
     <section class="page-section" id="students">
-      <div class="section-title">Students</div>
+      <div class="section-title">All Students — Search &amp; Export</div>
+      <p class="section-sub">Day-to-day approvals now happen inside each batch above. Use this table to search across every batch or export CSV / PDF.</p>
 
       <div class="card glass" style="padding:14px 18px; margin-bottom:14px;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1076,19 +1265,83 @@ feather.replace();
   });
 })();
 
-document.getElementById('notifBtn').addEventListener('click', function(){
-  Swal.fire({
-    title: 'Notifications',
-    html:
-      '<div style="text-align:left">' +
-        '<div><b>New Registration</b> · 2m ago</div><div style="color:#516557">A student was added to a batch</div><hr>' +
-        '<div><b>Payment Received</b> · 15m ago</div><div style="color:#516557">A payment was marked as paid</div><hr>' +
-        '<div><b>CSV Upload</b> · 1h ago</div><div style="color:#516557">Records were processed from a CSV file</div>' +
-      '</div>',
-    confirmButtonText: 'Close',
-    confirmButtonColor: '#2d6a4f'
+/* =========================================================
+   NOTIFICATIONS — built from real students/batches (see
+   build_notifications in app.py). "Unseen" is remembered per browser
+   as the highest student id you've already looked at.
+========================================================= */
+(function notifications(){
+  const data = JSON.parse(document.getElementById('notifData').textContent);
+  const KEY = 'aakLastSeenStudentId';
+  const esc = function(t){ const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+
+  function unseenList(){
+    const stored = localStorage.getItem(KEY);
+    // First ever visit on this browser: don't flood the bell with the
+    // whole history — only surface people still waiting on you.
+    if (stored === null) return data.students.filter(function(x){ return x.stage === 'pending'; });
+    return data.students.filter(function(x){ return x.id > Number(stored); });
+  }
+
+  const badge = document.getElementById('notifBadge');
+  function refreshBadge(){
+    const n = unseenList().length;
+    badge.textContent = n > 9 ? '9+' : n;
+    badge.style.display = n > 0 ? 'grid' : 'none';
+  }
+  refreshBadge();
+
+  // Jump straight to the student's batch + the tab they're sitting in
+  window.notifJump = function(batchId, stage){
+    Swal.close();
+    revealBatch(batchId);
+    const panel = document.getElementById('panel-' + batchId);
+    if (!panel) { document.getElementById('students').scrollIntoView({ behavior: 'smooth' }); return; }
+    toggleBatchPanel(batchId, true);
+    showBatchTab(batchId, stage);
+    panel.closest('.wf-batch').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const row = function(icon, title, sub, onclick){
+    return '<div onclick="' + onclick + '" style="display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:rgba(18,39,30,.05);cursor:pointer;text-align:left;">' +
+           '<span style="font-size:18px;">' + icon + '</span>' +
+           '<span style="flex:1;min-width:0;"><b style="font-size:13px;">' + title + '</b>' +
+           '<span style="display:block;font-size:11.5px;color:#516557;">' + sub + '</span></span>' +
+           '<span style="color:#516557;">›</span></div>';
+  };
+  const heading = function(t){ return '<div style="font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#2d6a4f;margin:12px 0 8px;text-align:left;">' + t + '</div>'; };
+
+  document.getElementById('notifBtn').addEventListener('click', function(){
+    const fresh = unseenList();
+    const firstPending = data.students.find(function(x){ return x.stage === 'pending'; });
+    let html = '';
+
+    if (data.pending_total > 0) {
+      html += heading('Needs your attention');
+      const jump = firstPending ? 'notifJump(' + firstPending.batch_id + ',\'pending\')' : 'Swal.close()';
+      html += row('⏳', data.pending_total + ' student' + (data.pending_total > 1 ? 's' : '') + ' awaiting approval',
+                  'Tap to review the first one', jump);
+    }
+    data.low_seats.forEach(function(b){
+      html += row('⚠️', b.left === 0 ? 'Batch full' : 'Only ' + b.left + ' seat left', esc(b.batch), 'notifJump(' + b.batch_id + ',\'pending\')');
+    });
+    if (fresh.length) {
+      html += heading('New registrations');
+      fresh.slice(0, 8).forEach(function(x){
+        const sub = [x.batch, x.seat ? 'Seat ' + x.seat : '', x.ago].filter(Boolean).map(esc).join(' · ');
+        html += row('🧑‍🎓', esc(x.name) + ' registered', sub, 'notifJump(' + x.batch_id + ',\'' + x.stage + '\')');
+      });
+      if (fresh.length > 8) html += '<div style="font-size:11.5px;color:#516557;">+ ' + (fresh.length - 8) + ' more in the batches below</div>';
+    }
+    if (!html) html = '<div style="padding:22px 0;color:#516557;">🎉 You\'re all caught up — nothing needs attention.</div>';
+
+    Swal.fire({ title: 'Notifications', html: html, confirmButtonText: 'Close', confirmButtonColor: '#2d6a4f', width: 440 });
+
+    // Looking at them counts as seeing them
+    if (data.students.length) localStorage.setItem(KEY, String(Math.max.apply(null, data.students.map(function(x){ return x.id; }))));
+    refreshBadge();
   });
-});
+})();
 
 document.querySelectorAll('.menu').forEach(function(m){
   const btn = m.querySelector('.menu-btn');
@@ -1103,13 +1356,14 @@ document.addEventListener('click', function(){
 });
 
 (function remainingSeats(){
-  const cards = document.querySelectorAll('[data-batch-id]');
+  // Regular seats still free, across batches that haven't ended (overflow seats don't count).
   let total = 0, found = false;
-  cards.forEach(function(card){
-    const metaEl = card.querySelector('.batch-meta');
-    if(!metaEl) return;
-    const match = metaEl.innerText.match(/Remaining:\s*(\d+)/i);
-    if(match){ total += parseInt(match[1], 10); found = true; }
+  document.querySelectorAll('.wf-batch:not([data-ended="1"])').forEach(function(card){
+    const cap = parseInt(card.dataset.cap, 10) || 0;
+    if (cap > 0) {
+      total += (parseInt(card.dataset.maleLeft, 10) || 0) + (parseInt(card.dataset.femaleLeft, 10) || 0);
+      found = true;
+    }
   });
   const el = document.getElementById('remainingSeats');
   if(el) el.textContent = found ? total : '—';
@@ -1261,9 +1515,10 @@ window.markCompleted = function(id, alreadyPaid){
     .then(function(result){
       if(!result.isConfirmed) return;
       Swal.fire({title:'Processing...', didOpen:function(){ Swal.showLoading(); }, allowOutsideClick:false, allowEscapeKey:false, showConfirmButton:false});
-      fetch('/mark_completed/' + id).then(function(){
+      fetch('/mark_completed/' + id).then(function(r){ return r.json(); }).catch(function(){ return {}; }).then(function(res){
+        if (res && res.status === 'error') { return Swal.fire({ icon:'error', title:'Not done', text: res.message || 'Please log in again.' }); }
         if (alreadyPaid) {
-          return Swal.fire('Completed! 🎓', 'Opening the certificate now…', 'success').then(function(){
+          return Swal.fire('Completed! 🎓', certEmailMessage(res), res.emailed ? 'success' : 'info').then(function(){
             window.open('/certificate/' + id, '_blank');
             location.reload();
           });
@@ -1305,152 +1560,104 @@ window.deleteBatch = function(id){
     });
 };
 
-window.openEditBatchModal = function(id){
+/* Enrolled students for one batch = everyone whose payment is verified, grouped by gender.
+   Works for any batch, including old ones opened from the history window. */
+window.openEnrolledPopup = function(batchId){
+  const card = document.querySelector('.wf-batch[data-batch-id="' + batchId + '"]');
+  if (!card) return;
+  const esc = function(t){ const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+
+  const paid = Array.from(card.querySelectorAll('.wf-btn.ghost[data-id]'))
+    .filter(function(b){ return b.dataset.paymentStatus === 'Paid'; })
+    .map(function(b){ return { name: b.dataset.name || '—', gender: b.dataset.gender, seat: b.dataset.seat || '' }; });
+  const male = paid.filter(function(p){ return p.gender === 'Male'; });
+  const female = paid.filter(function(p){ return p.gender === 'Female'; });
+  const other = paid.filter(function(p){ return p.gender !== 'Male' && p.gender !== 'Female'; });
+
+  const group = function(title, icon, list){
+    if (!list.length) return '';
+    return '<div style="margin-bottom:12px;">' +
+      '<div style="font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;color:#516557;margin:6px 0;text-align:left;">' + icon + ' ' + title + ' (' + list.length + ')</div>' +
+      '<ul style="text-align:left;list-style:none;padding:0;margin:0;">' +
+      list.map(function(p){
+        return '<li style="padding:9px 10px;border-bottom:1px solid rgba(18,39,30,0.08);font-weight:600;display:flex;align-items:center;gap:8px;">' +
+               '<span style="color:#2d6a4f;">✅</span><span style="flex:1;">' + esc(p.name) + '</span>' +
+               '<span style="font-family:var(--font-mono);font-size:11.5px;color:#516557;">' + esc(p.seat) + '</span></li>';
+      }).join('') + '</ul></div>';
+  };
+
+  const summary = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;">' +
+    '<span style="background:#d8f3dc;color:#1b5e3a;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px;">♂ Male: ' + male.length + '</span>' +
+    '<span style="background:#ffe9d6;color:#a15c00;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px;">♀ Female: ' + female.length + '</span></div>';
+  const label = card.querySelector('.batch-title') ? card.querySelector('.batch-title').textContent.trim() : 'Batch';
+  const body = paid.length ? summary + group('Male', '♂', male) + group('Female', '♀', female) + group('Other', '•', other)
+                           : summary + '<div style="color:#516557;padding:14px 0;text-align:center;">No accepted (paid) students yet.</div>';
 
   Swal.fire({
-    title: 'Edit Batch',
-
-    html: `
-      <div class="form-field">
-        <label>Start Date</label>
-        <input id="swal-start" type="date" class="input">
-      </div>
-
-      <div class="form-field" style="margin-top:8px;">
-        <label>End Date</label>
-        <input id="swal-end" type="date" class="input">
-      </div>
-
-      <div class="form-field" style="margin-top:8px;">
-        <label>Male Capacity</label>
-        <input id="swal-male" type="number" class="input" min="0">
-      </div>
-
-      <div class="form-field" style="margin-top:8px;">
-        <label>Female Capacity</label>
-        <input id="swal-female" type="number" class="input" min="0">
-      </div>
-    `,
-
-    showCancelButton: true,
-    confirmButtonText: 'Save',
-
-    preConfirm: () => {
-
-      const start = document.getElementById('swal-start').value;
-      const end = document.getElementById('swal-end').value;
-      const male = document.getElementById('swal-male').value;
-      const female = document.getElementById('swal-female').value;
-
-      if (!start || !end || !male || !female) {
-        Swal.showValidationMessage('Please fill all fields');
-        return false;
-      }
-
-      return {
-        start,
-        end,
-        male,
-        female
-      };
-    }
-  }).then((r) => {
-
-    if (!r.isConfirmed) return;
-
-    const fd = new FormData();
-
-    fd.append('id', id);
-    fd.append('start_date', r.value.start);
-    fd.append('end_date', r.value.end);
-    fd.append('male_capacity', r.value.male);
-    fd.append('female_capacity', r.value.female);
-
-    fetch('/edit_batch', {
-      method: 'POST',
-      body: fd
-    })
-    .then(() => Swal.fire('Success', 'Batch updated successfully', 'success'))
-    .then(() => location.reload());
-
+    title: 'Enrolled Students',
+    html: '<div style="font-size:12.5px;color:#516557;margin-bottom:10px;">' + esc(label) + '</div><div style="max-height:320px;overflow-y:auto;">' + body + '</div>',
+    confirmButtonText: 'Close', confirmButtonColor: '#2d6a4f', width: 400
   });
-
 };
 
-document.getElementById('refreshBtn').addEventListener('click', function(){ location.reload(); });
+window.openEditBatchModal = function(id){
+  const card = document.querySelector('.wf-batch[data-batch-id="' + id + '"]');
+  if (!card) return;
+  const d = card.dataset;
+  const maleTaken = parseInt(d.maleTaken, 10) || 0, femaleTaken = parseInt(d.femaleTaken, 10) || 0;
 
-(function enrolledStudentsPopup(){
-  function getAccepted(batchId){
-    const rows = Array.from(document.querySelectorAll('#table tbody tr[data-batch]'))
-      .filter(function(r){
-        return r.getAttribute('data-batch') === String(batchId) && r.getAttribute('data-status') === 'Paid';
-      });
-    const male = rows.filter(function(r){ return r.getAttribute('data-gender') === 'Male'; })
-      .map(function(r){ return r.getAttribute('data-name') || '—'; });
-    const female = rows.filter(function(r){ return r.getAttribute('data-gender') === 'Female'; })
-      .map(function(r){ return r.getAttribute('data-name') || '—'; });
-    const other = rows.filter(function(r){
-      const g = r.getAttribute('data-gender');
-      return g !== 'Male' && g !== 'Female';
-    }).map(function(r){ return r.getAttribute('data-name') || '—'; });
-    return { male: male, female: female, other: other };
-  }
-
-  function renderGroup(title, icon, names){
-    if(!names.length) return '';
-    return (
-      '<div style="margin-bottom:12px;">' +
-        '<div style="font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;color:var(--ink-soft);margin:6px 0 6px;text-align:left;">' +
-          icon + ' ' + title + ' (' + names.length + ')' +
-        '</div>' +
-        '<ul style="text-align:left;list-style:none;padding:0;margin:0;">' +
-          names.map(function(name){
-            return '<li style="padding:9px 10px;border-bottom:1px solid rgba(18,39,30,0.08);font-weight:600;display:flex;align-items:center;gap:8px;">' +
-                   '<span style="color:#2d6a4f;">✅</span>' + name + '</li>';
-          }).join('') +
-        '</ul>' +
-      '</div>'
-    );
-  }
-
-  document.querySelectorAll('.view-students-btn').forEach(function(btn){
-    const card = btn.closest('.batch-card');
-    if(!card) return;
-    const batchId = card.getAttribute('data-batch-id');
-    const initial = getAccepted(batchId);
-
-    const pill = document.createElement('span');
-    pill.className = 'count-pill';
-    pill.textContent = '♂ ' + initial.male.length + '  ♀ ' + initial.female.length;
-    btn.appendChild(pill);
-
-    btn.addEventListener('click', function(){
-      const label = card.querySelector('.batch-title')
-        ? card.querySelector('.batch-title').textContent.trim() : 'Batch';
-      const fresh = getAccepted(batchId);
-      const total = fresh.male.length + fresh.female.length + fresh.other.length;
-
-      const summary =
-        '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;">' +
-          '<span style="background:var(--ok-bg);color:var(--ok-ink);padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px;">♂ Male: ' + fresh.male.length + '</span>' +
-          '<span style="background:#ffe9d6;color:#a15c00;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px;">♀ Female: ' + fresh.female.length + '</span>' +
-        '</div>';
-
-      const html = total
-        ? summary + renderGroup('Male', '♂', fresh.male) + renderGroup('Female', '♀', fresh.female) + renderGroup('Other', '•', fresh.other)
-        : summary + '<div style="color:#516557;padding:14px 0;text-align:center;">No accepted (paid) students yet.</div>';
-
-      Swal.fire({
-        title: 'Enrolled Students',
-        html: '<div style="font-size:12.5px;color:#516557;margin-bottom:10px;">' + label + '</div>' +
-              '<div style="max-height:320px;overflow-y:auto;">' + html + '</div>',
-        confirmButtonText: 'Close',
-        confirmButtonColor: '#2d6a4f',
-        width: 400
-      });
-    });
+  Swal.fire({
+    title: 'Edit batch',
+    width: 470,
+    html:
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;">' +
+        '<label style="font-size:12px;font-weight:700;">Start date<input id="eb-start" type="date" class="swal2-input" style="margin:6px 0 0;width:100%;" value="' + d.start + '"></label>' +
+        '<label style="font-size:12px;font-weight:700;">End date<input id="eb-end" type="date" class="swal2-input" style="margin:6px 0 0;width:100%;" value="' + d.end + '"></label>' +
+        '<label style="font-size:12px;font-weight:700;">♂ Male seats<input id="eb-male" type="number" min="' + maleTaken + '" max="100" class="swal2-input" style="margin:6px 0 0;width:100%;" value="' + d.maleCap + '"></label>' +
+        '<label style="font-size:12px;font-weight:700;">♀ Female seats<input id="eb-female" type="number" min="' + femaleTaken + '" max="100" class="swal2-input" style="margin:6px 0 0;width:100%;" value="' + d.femaleCap + '"></label>' +
+      '</div>' +
+      '<div class="wf-total-hint"><b id="eb-total"></b><br>Booked now: ♂ ' + maleTaken + ' · ♀ ' + femaleTaken +
+      '. You can add seats at any time; you can\'t go below the seats already booked.</div>',
+    didOpen: function(){
+      const male = document.getElementById('eb-male'), female = document.getElementById('eb-female'), total = document.getElementById('eb-total');
+      const refresh = function(){ total.textContent = 'Total seats: ' + ((parseInt(male.value, 10) || 0) + (parseInt(female.value, 10) || 0)); };
+      male.addEventListener('input', refresh); female.addEventListener('input', refresh); refresh();
+    },
+    showCancelButton: true, confirmButtonText: 'Save changes', confirmButtonColor: '#2d6a4f',
+    showLoaderOnConfirm: true,
+    preConfirm: function(){
+      const body = {
+        start_date: document.getElementById('eb-start').value, end_date: document.getElementById('eb-end').value,
+        male_capacity: document.getElementById('eb-male').value, female_capacity: document.getElementById('eb-female').value
+      };
+      return fetch('/admin/batch/' + id + '/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function(r){ return r.json().catch(function(){ return { status: 'error', message: 'Unexpected reply from the server.' }; }); })
+        .then(function(res){
+          if (res.status !== 'ok') { Swal.showValidationMessage(res.message || 'Could not save.'); return false; }
+          return res;
+        })
+        .catch(function(){ Swal.showValidationMessage('Network problem — please try again.'); return false; });
+    }
+  }).then(function(r){
+    if (!r.isConfirmed || !r.value) return;
+    rememberWorkflowState(id, 'pending');
+    sessionStorage.setItem('wfFlash', JSON.stringify({
+      icon: 'success', title: 'Batch updated',
+      text: 'Seats: ♂ ' + r.value.SEATS_PER_GENDER+ ' · ♀ ' + r.value.SEATS_PER_GENDER+ ' (total ' + r.value.capacity + ')'
+    }));
+    location.reload();
   });
+};
+
+/* Create Batch form: show the total as the two numbers change */
+(function createBatchTotal(){
+  const m = document.getElementById('f-male'), f = document.getElementById('f-female'), t = document.getElementById('f-total');
+  if (!m || !f || !t) return;
+  const refresh = function(){ t.textContent = (parseInt(m.value, 10) || 0) + (parseInt(f.value, 10) || 0); };
+  m.addEventListener('input', refresh); f.addEventListener('input', refresh); refresh();
 })();
+
+document.getElementById('refreshBtn').addEventListener('click', function(){ location.reload(); });
 
 const totalStudents = {{ students|length|default(0) }};
 const paidStudents = {{ students|selectattr('payment_status','equalto','Paid')|list|length|default(0) }};
@@ -1473,12 +1680,13 @@ new Chart(document.getElementById('chartPayment').getContext('2d'), {
 });
 
 (function batchStatusChart(){
-  const cards = document.querySelectorAll('[data-batch-id]');
   let open = 0, full = 0, unset = 0;
-  cards.forEach(function(card){
-    if(card.querySelector('.badge.full')) full += 1;
-    else if(card.querySelector('.badge.open')) open += 1;
-    else unset += 1;
+  document.querySelectorAll('.wf-batch:not([data-ended="1"])').forEach(function(card){
+    const cap = parseInt(card.dataset.cap, 10) || 0;
+    const left = (parseInt(card.dataset.maleLeft, 10) || 0) + (parseInt(card.dataset.femaleLeft, 10) || 0);
+    if (cap === 0) unset += 1;
+    else if (left === 0) full += 1;
+    else open += 1;
   });
   const hasData = (open + full + unset) > 0;
   new Chart(document.getElementById('chartBatchStatus').getContext('2d'), {
@@ -1501,6 +1709,368 @@ new Chart(document.getElementById('chartPayment').getContext('2d'), {
    auto-filled from the filename, and category/batch/event/order are
    tucked under a collapsed "More options" so the common case is just
    "pick a file, confirm the title, upload". */
+/* =========================================================
+   STUDENT WORKFLOW — expand batch, switch tab, ONE smart button
+========================================================= */
+/* =========================================================
+   BATCH HISTORY — browse any year / month with the same cards
+========================================================= */
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function applyBatchFilter(){
+  const yearSel = document.getElementById('bfYear');
+  const monthSel = document.getElementById('bfMonth');
+  if (!yearSel) return;
+  const year = yearSel.value;
+  monthSel.disabled = !year;
+  if (!year) monthSel.value = '';
+  const month = monthSel.value;
+
+  let shown = 0;
+  document.querySelectorAll('.wf-batch').forEach(function(card){
+    // default view: everything that isn't "history"; a chosen year/month: exactly those batches, old or new
+    const show = !year ? card.dataset.history !== '1'
+                       : (card.dataset.year === year && (!month || card.dataset.month === month));
+    card.style.display = show ? '' : 'none';
+    if (show) shown++;
+  });
+
+  const label = !year ? 'current & recent' : (month ? MONTH_NAMES[month - 1] + ' ' + year : year);
+  document.getElementById('bfCount').textContent = shown + (shown === 1 ? ' batch' : ' batches') + ' · ' + label;
+  document.getElementById('bfReset').style.display = year ? 'inline-flex' : 'none';
+  const empty = document.getElementById('bfEmpty');
+  empty.style.display = (shown === 0 && document.querySelector('.wf-batch')) ? 'flex' : 'none';
+  document.getElementById('bfEmptyText').textContent = year
+    ? 'No batches started in ' + label + '.' : 'No current or recent batches.';
+}
+
+/* Make sure a batch is on screen before something tries to open it
+   (a notification, the page returning after an action …): if it is an
+   older batch hidden by the filter, switch the filter to its period. */
+function revealBatch(batchId){
+  const card = document.querySelector('.wf-batch[data-batch-id="' + batchId + '"]');
+  if (card && card.style.display === 'none') {
+    document.getElementById('bfYear').value = card.dataset.year;
+    applyBatchFilter();
+    document.getElementById('bfMonth').value = card.dataset.month;
+    applyBatchFilter();
+  }
+  return card;
+}
+
+(function wireBatchFilter(){
+  const y = document.getElementById('bfYear'), m = document.getElementById('bfMonth'), r = document.getElementById('bfReset');
+  if (!y) return;
+  y.addEventListener('change', function(){ m.value = ''; applyBatchFilter(); });   // a new year starts at "All months"
+  m.addEventListener('change', applyBatchFilter);
+  r.addEventListener('click', function(){ y.value = ''; m.value = ''; applyBatchFilter(); });
+  applyBatchFilter();
+})();
+
+function toggleBatchPanel(batchId, forceOpen){
+  const panel = document.getElementById('panel-' + batchId);
+  const chev = document.getElementById('chev-' + batchId);
+  if (!panel) return;
+  const open = forceOpen === true ? true : !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  if (chev) chev.classList.toggle('open', open);
+}
+
+function showBatchTab(batchId, tab){
+  document.querySelectorAll('.wf-tab[data-batch="' + batchId + '"]').forEach(function(t){
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  document.querySelectorAll('.wf-tab-content[data-batch="' + batchId + '"]').forEach(function(c){
+    c.style.display = c.dataset.content === tab ? 'block' : 'none';
+  });
+}
+
+/* The page reloads after each action (so counts/tabs stay correct), so
+   we remember which batch + tab the admin was in and put them right
+   back — it should feel like the student just moved to the next tab,
+   not like the whole page restarted. */
+function rememberWorkflowState(batchId, tab){
+  sessionStorage.setItem('wfBatch', String(batchId));
+  sessionStorage.setItem('wfTab', tab);
+}
+
+(function restoreWorkflowState(){
+  const batchId = sessionStorage.getItem('wfBatch');
+  const tab = sessionStorage.getItem('wfTab');
+  if (!batchId) return;
+  revealBatch(batchId);
+  toggleBatchPanel(batchId, true);
+  if (tab) showBatchTab(batchId, tab);
+  sessionStorage.removeItem('wfBatch');
+  sessionStorage.removeItem('wfTab');
+  const card = document.querySelector('.wf-batch[data-batch-id="' + batchId + '"]');
+  if (card) card.scrollIntoView({ block: 'center' });
+})();
+
+/* THE smart button — its label is set server-side from the student's
+   stage, and this function does the matching action. One button, three
+   behaviours, reusing the three backend routes that already exist:
+     pending   -> /mark_paid      (payment verification IS the approval)
+     approved  -> /mark_completed (also auto-approves server-side)
+     completed -> /certificate    (opens the PDF) */
+function certEmailMessage(res){
+  if (res && res.emailed) return 'Certificate is being emailed to ' + res.to + '.';
+  if (res && res.already) return 'Certificate was already emailed to the student.';
+  return (res && res.reason) ? res.reason : 'Certificate is ready to download.';
+}
+
+/* A message that has to survive the page reload that follows an action */
+(function showFlash(){
+  const raw = sessionStorage.getItem('wfFlash');
+  if (!raw) return;
+  sessionStorage.removeItem('wfFlash');
+  try { Swal.fire(Object.assign({ confirmButtonColor: '#2d6a4f' }, JSON.parse(raw))); } catch (e) {}
+})();
+
+function smartAction(id, stage, batchId){
+  if (stage === 'pending') {
+    Swal.fire({ title:'Approve this student?', text:'This verifies their payment and moves them to Approved.', icon:'question',
+                showCancelButton:true, confirmButtonColor:'#2d6a4f', confirmButtonText:'Yes, approve' })
+      .then(function(r){
+        if (!r.isConfirmed) return;
+        Swal.fire({title:'Approving...', didOpen:function(){ Swal.showLoading(); }, allowOutsideClick:false, showConfirmButton:false});
+        fetch('/mark_paid/' + id).then(function(){
+          rememberWorkflowState(batchId, 'approved');
+          location.reload();
+        });
+      });
+  } else if (stage === 'approved') {
+    Swal.fire({ title:'Mark training as completed?', text:'They will move to Completed and their certificate becomes available.', icon:'question',
+                showCancelButton:true, confirmButtonColor:'#2d6a4f', confirmButtonText:'Yes, complete' })
+      .then(function(r){
+        if (!r.isConfirmed) return;
+        Swal.fire({title:'Completing...', didOpen:function(){ Swal.showLoading(); }, allowOutsideClick:false, showConfirmButton:false});
+        fetch('/mark_completed/' + id).then(function(r){ return r.json(); }).catch(function(){ return {}; }).then(function(res){
+          if (res && res.status === 'error') { Swal.fire({ icon:'error', title:'Not done', text: res.message || 'Please log in again.' }); return; }
+          rememberWorkflowState(batchId, 'completed');
+          sessionStorage.setItem('wfFlash', JSON.stringify({ icon: res.emailed ? 'success' : 'info', title: '🎓 Marked complete', text: certEmailMessage(res) }));
+          location.reload();
+        });
+      });
+  } else {
+    window.open('/certificate/' + id, '_blank');
+  }
+}
+
+/* Profile drawer — populated from data-* attributes on the clicked row */
+function openProfileDrawer(btn){
+  const d = btn.dataset;
+  const set = function(id, val){ document.getElementById(id).textContent = val || '—'; };
+
+  set('wfName', d.name); set('wfEmail', d.email); set('wfPhone', d.phone);
+  set('wfDob', d.dob); set('wfAge', d.age ? d.age + ' yrs' : ''); set('wfGender', d.gender);
+  set('wfCollege', d.college); set('wfPlace', d.place); set('wfDistrict', d.district);
+  set('wfState', d.state); set('wfPincode', d.pincode);
+  set('wfBatchDates', d.batchDates); set('wfSeat', d.seat);
+  set('wfReporting', d.reporting); set('wfDuration', d.duration); set('wfTxn', d.txn);
+
+  const photo = document.getElementById('wfPhoto');
+  if (d.photo) { photo.style.backgroundImage = 'url(' + d.photo + ')'; photo.textContent = ''; }
+  else { photo.style.backgroundImage = ''; photo.textContent = (d.name || '?').charAt(0).toUpperCase(); }
+
+  const pill = document.getElementById('wfPill');
+  pill.textContent = d.status.charAt(0).toUpperCase() + d.status.slice(1);
+  pill.className = 'wf-pill ' + (d.status === 'pending' ? 'p' : d.status === 'approved' ? 'a' : 'c');
+
+  const pay = document.getElementById('wfPayStatus');
+  pay.textContent = d.paymentStatus || '—';
+  pay.className = 'wf-pill ' + (d.paymentStatus === 'Paid' ? 'a' : 'p');
+
+  const proof = document.getElementById('wfProofLink');
+  if (d.proof) {
+    proof.style.backgroundImage = 'url(' + d.proof + ')';
+    proof.textContent = '';
+    proof.href = d.proof;
+    proof.setAttribute('download', '');
+    proof.title = 'Click to open / download payment proof';
+  } else {
+    proof.style.backgroundImage = '';
+    proof.textContent = '📎 No payment proof on file';
+    proof.removeAttribute('href');
+  }
+
+  const cert = document.getElementById('wfCertBtn');
+  const emailBox = document.getElementById('wfEmailBox');
+  const emailStatus = document.getElementById('wfEmailStatus');
+  const emailBtn = document.getElementById('wfEmailBtn');
+  if (d.status === 'completed') {
+    cert.disabled = false;
+    cert.textContent = '🏆 Download Certificate';
+    cert.onclick = function(){ window.open('/certificate/' + d.id, '_blank'); };
+
+    emailBox.style.display = 'block';
+    if (!d.hasEmail) {
+      emailStatus.textContent = 'No email address on file — download it and send it yourself.';
+      emailBtn.style.display = 'none';
+    } else {
+      emailBtn.style.display = 'inline-block';
+      emailStatus.textContent = d.emailed ? '✅ Emailed on ' + d.emailed : 'Not emailed yet';
+      emailBtn.textContent = d.emailed ? '✉️ Resend certificate' : '✉️ Email certificate to student';
+      emailBtn.onclick = function(){
+        emailBtn.disabled = true; emailBtn.textContent = 'Sending…';
+        fetch('/admin/email_certificate/' + d.id).then(function(r){ return r.json(); }).then(function(res){
+          emailBtn.disabled = false;
+          if (res.emailed) {
+            emailStatus.textContent = '📨 Sending to ' + res.to + '…';
+            emailBtn.textContent = '✉️ Resend certificate';
+            Swal.fire({ toast:true, position:'top-end', icon:'success', title:'Certificate is being emailed', timer:2600, showConfirmButton:false });
+          } else {
+            emailBtn.textContent = '✉️ Try again';
+            Swal.fire({ icon:'info', title:"Couldn't email it", text: res.reason || res.message || 'Please try again.' });
+          }
+        }).catch(function(){
+          emailBtn.disabled = false; emailBtn.textContent = '✉️ Try again';
+          Swal.fire({ icon:'error', title:'Network problem', text:'Please try again.' });
+        });
+      };
+    }
+  } else {
+    cert.disabled = true;
+    cert.textContent = 'Available after training is completed';
+    cert.onclick = null;
+    emailBox.style.display = 'none';
+  }
+
+  document.getElementById('wfDrawer').classList.add('open');
+  document.getElementById('wfScrim').classList.add('show');
+}
+
+function closeProfileDrawer(){
+  document.getElementById('wfDrawer').classList.remove('open');
+  document.getElementById('wfScrim').classList.remove('show');
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeProfileDrawer(); });
+
+/* =========================================================
+   ADD STUDENT — jump from a batch, photo upload, and coming back
+========================================================= */
+function addStudentToBatch(batchId){
+  const sel = document.getElementById('asBatch');
+  const sec = document.getElementById('add-student');
+  if (!sel || !sec) return;
+  sel.value = String(batchId);                       // batch is already chosen for them
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const field = sel.closest('.form-field');
+  field.classList.remove('flash-highlight'); void field.offsetWidth; field.classList.add('flash-highlight');
+  setTimeout(function(){ const n = document.querySelector('#addStudentForm input[name="name"]'); if (n) n.focus({ preventScroll: true }); }, 450);
+}
+
+(function studentPhoto(){
+  const input = document.getElementById('asPhoto');
+  const pick = document.getElementById('asPhotoPick');
+  const clear = document.getElementById('asPhotoClear');
+  const preview = document.getElementById('asPhotoPreview');
+  const label = document.getElementById('asPhotoName');
+  if (!input) return;
+  const hint = label.textContent;
+
+  function reset(){
+    input.value = '';
+    preview.style.backgroundImage = '';
+    preview.classList.remove('has-photo');
+    preview.textContent = '👤';
+    label.textContent = hint;
+    clear.style.display = 'none';
+  }
+  pick.addEventListener('click', function(){ input.click(); });
+  clear.addEventListener('click', reset);
+  input.addEventListener('change', function(){
+    const f = input.files[0];
+    if (!f) return reset();
+    if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) {
+      Swal.fire({ icon: 'error', title: 'Not a supported image', text: 'Please choose a JPG, PNG or WEBP photo.' });
+      return reset();
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      Swal.fire({ icon: 'error', title: 'Photo too large', text: 'Please choose a photo under 5 MB.' });
+      return reset();
+    }
+    const reader = new FileReader();
+    reader.onload = function(e){
+      preview.style.backgroundImage = 'url(' + e.target.result + ')';
+      preview.classList.add('has-photo');
+      preview.textContent = '';
+    };
+    reader.readAsDataURL(f);
+    label.textContent = f.name;
+    clear.style.display = 'inline-flex';
+  });
+})();
+
+/* After the form posts, the server sends us back with the batch to
+   reopen (or an error to show). Read it, act on it, then tidy the URL. */
+(function handleReturnParams(){
+  const p = new URLSearchParams(location.search);
+  const err = p.get('add_error');
+  const open = p.get('open_batch');
+  if (err) Swal.fire({ icon: 'error', title: "Couldn't add student", text: err });
+  if (open && document.getElementById('panel-' + open)) {
+    revealBatch(open);
+    toggleBatchPanel(open, true);
+    showBatchTab(open, p.get('tab') || 'pending');
+    document.getElementById('panel-' + open).closest('.wf-batch').scrollIntoView({ block: 'center' });
+    if (p.get('added')) Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Student added', timer: 2600, showConfirmButton: false });
+  }
+  if (err || open) history.replaceState(null, '', location.pathname + location.hash);
+})();
+
+/* Re-categorize an existing photo (used for ones that arrived without a
+   category and so aren't showing in the public gallery yet) */
+function openCategorizeModal(id, currentCat, currentSub){
+  let cat = GALLERY_TAXONOMY[currentCat] ? currentCat : null;
+  let sub = currentSub || null;
+
+  const tiles = Object.entries(GALLERY_TAXONOMY).map(function(e){
+    return '<button type="button" class="cat-tile-btn" data-cat="' + e[0] + '"><span class="cti">' + e[1].icon + '</span>' + e[1].label + '</button>';
+  }).join('');
+
+  Swal.fire({
+    title: 'Set Category', width: 480,
+    html: '<p style="font-size:12.5px;color:#516557;margin:0 0 10px;">Pick where this photo belongs on the public gallery.</p>' +
+          '<div class="cat-tile-grid" id="czTiles">' + tiles + '</div><div class="subcat-chip-row" id="czChips" style="display:none;"></div>',
+    showCancelButton: true, confirmButtonText: 'Save', confirmButtonColor: '#2d6a4f',
+    didOpen: function(){
+      const chips = document.getElementById('czChips');
+      function paint(){
+        document.querySelectorAll('#czTiles .cat-tile-btn').forEach(function(b){ b.classList.toggle('selected', b.dataset.cat === cat); });
+        if (!cat) { chips.style.display = 'none'; return; }
+        chips.innerHTML = GALLERY_TAXONOMY[cat].subcategories.map(function(x){
+          return '<button type="button" class="subcat-chip' + (x === sub ? ' selected' : '') + '" data-sub="' + x + '">' + x + '</button>';
+        }).join('');
+        chips.style.display = 'flex';
+        chips.querySelectorAll('.subcat-chip').forEach(function(c){
+          c.addEventListener('click', function(){ sub = c.dataset.sub; paint(); });
+        });
+      }
+      document.querySelectorAll('#czTiles .cat-tile-btn').forEach(function(b){
+        b.addEventListener('click', function(){ if (cat !== b.dataset.cat) sub = null; cat = b.dataset.cat; paint(); });
+      });
+      paint();
+    },
+    preConfirm: function(){
+      if (!cat) { Swal.showValidationMessage('Please pick a category'); return false; }
+      return true;
+    }
+  }).then(function(r){
+    if (!r.isConfirmed) return;
+    const fd = new FormData();
+    fd.append('category', cat);
+    fd.append('subcategory', sub || '');
+    fetch('/admin/media/edit/' + id, { method: 'POST', body: fd })
+      .then(function(res){ return res.json(); })
+      .then(function(d){
+        if (d.status === 'success') location.reload();
+        else Swal.fire('Error', d.message || 'Could not save', 'error');
+      })
+      .catch(function(){ Swal.fire('Error', 'Could not save', 'error'); });
+  });
+}
+
 const GALLERY_TAXONOMY = JSON.parse(document.getElementById('galleryTaxonomyData').textContent);
 let selectedCategory = null;
 let selectedSubcategory = null;
@@ -1712,51 +2282,13 @@ document.querySelectorAll('[data-media-filter]').forEach(btn => {
       if (filter === 'photo') show = card.dataset.type === 'photo';
       else if (filter === 'video') show = card.dataset.type === 'video' || card.dataset.type === 'youtube';
       else if (filter === 'featured') show = card.dataset.featured === 'yes';
+      else if (filter === 'uncategorized') show = card.dataset.uncat === 'yes' && card.dataset.archived !== 'yes';
       else if (filter === 'archived') show = card.dataset.archived === 'yes';
       else show = card.dataset.archived !== 'yes';
       card.style.display = show ? '' : 'none';
     });
   });
 });
-
-  (function(){
- 
-  const yearFilter = document.getElementById('yearFilter');
-  const monthFilter = document.getElementById('monthFilter');
- 
-  if (!yearFilter || !monthFilter) return;
- 
-  function applyFilters(){
- 
-    document.querySelectorAll('.batch-card').forEach(card => {
- 
-      const year = card.dataset.year;
-      const month = card.dataset.month;
- 
-      const yearMatch =
-        yearFilter.value === 'all' ||
-        year === yearFilter.value;
- 
-      const monthMatch =
-        monthFilter.value === 'all' ||
-        month === monthFilter.value;
- 
-      card.style.display =
-        (yearMatch && monthMatch)
-          ? ''
-          : 'none';
- 
-    });
- 
-  }
- 
-  yearFilter.addEventListener('change', applyFilters);
-  monthFilter.addEventListener('change', applyFilters);
- 
-  applyFilters();
- 
-})();
-  
 </script>
 
 </body>
