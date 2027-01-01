@@ -72,15 +72,7 @@ if not db_url:
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 
-#app.config['SQLALCHEMY_DATABASE_URI'] = db_url
-app.config.update(
-    SQLALCHEMY_DATABASE_URI=db_url,
-    SQLALCHEMY_ENGINE_OPTIONS={
-        "pool_pre_ping": True,
-        "pool_recycle": 300,
-        "pool_timeout": 30,
-    }
-)
+app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -1963,6 +1955,19 @@ def quick_certificate():
     batch_start = request.form.get('batch_start') or "N/A"
     batch_end = request.form.get('batch_end') or "N/A"
 
+    # Optional photo. Checked like every other upload, drawn straight into the PDF from memory and then
+    # forgotten: nothing is written to disk or Cloudinary, because there is no student record to attach it to.
+    photo_reader = None
+    photo_file = request.files.get('photo')
+    if photo_file and photo_file.filename:
+        error = validate_upload(photo_file, ALLOWED_IMAGE_EXT, "Photo", "a JPG, PNG or WEBP image", verify_image=True)
+        if error:
+            return f"❌ {error}", 400
+        try:
+            photo_reader = ImageReader(io.BytesIO(photo_file.read()))
+        except Exception:
+            return "❌ That photo couldn't be read.", 400
+
     buffer = io.BytesIO()
     c = canvas.Canvas(buffer, pagesize=letter)
     width, height = letter
@@ -1971,6 +1976,7 @@ def quick_certificate():
         c, width, height,
         student_name=name,
         name_prefix=certificate_prefix(name),
+        trainee_photo=photo_reader,
         training_type=training_type,
         batch_start=batch_start,
         batch_end=batch_end,
