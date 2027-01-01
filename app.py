@@ -2568,7 +2568,7 @@ def draw_certificate(
     c.drawCentredString(cx, height - 187, hospital_line2)
 
     _draw_spaced_centered(c, "CERTIFICATE", "Times-Bold", 42, cx, height - 246, 4.5, NAVY)
-    _draw_spaced_centered(c, f"OF {training_type.upper()}", "Helvetica-Bold", 11.5, cx, height - 272, 2.2,HexColor("#6B3E26"))
+    _draw_spaced_centered(c, f"OF {training_type.upper()}", "Helvetica-Bold", 11.5, cx, height - 272, 2.2,GOLD)
 
     c.setFillColorRGB(*INK)
     c.setFont("Times-Italic", 15)
