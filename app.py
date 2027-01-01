@@ -1800,7 +1800,7 @@ def build_certificate_pdf(student, verify_url):
         student_name=student.name,
         name_prefix=certificate_prefix(student.name),
         trainee_photo=load_image_reader(student.photo, "photo"),
-        training_type="Ayurvedic Internship Training",
+        training_type="Ayurveda Training",
         batch_start=start_fmt,
         batch_end=end_fmt,
         cert_no=f"AAK-{student.id:04d}",
@@ -1925,7 +1925,7 @@ def certificate_blank():
         c, width, height,
         student_name="_______________________",
         name_prefix="Vaidya.",
-        training_type="AYURVEDIC INTERNSHIP TRAINING",
+        training_type="Panchakarma and Viddh-Agnikarma",
         batch_start="__________",
         batch_end="__________",
         logo_path="static/logo.jpg",
@@ -1951,7 +1951,7 @@ def quick_certificate():
     if not name:
         return "Name is required"
 
-    training_type = request.form.get('training_type') or "Ayurvedic Internship Training"
+    training_type = request.form.get('training_type') or "Panchakarma and Viddh-Agnikarma"
     batch_start = request.form.get('batch_start') or "N/A"
     batch_end = request.form.get('batch_end') or "N/A"
 
@@ -2415,7 +2415,7 @@ def send_email(to_email, subject, message, attachments=None):
 # -------------------- CERTIFICATE GENERATOR --------------------
 NAVY = (0.086, 0.196, 0.337)
 NAVY_DARK = (0.05, 0.13, 0.24)
-GOLD = (0.75, 0.62, 0.22)
+GOLD = (0.420, 0.243, 0.149)
 INK = (0.09, 0.13, 0.18)
 CREAM = (0.996, 0.992, 0.973)
 
@@ -2568,7 +2568,7 @@ def draw_certificate(
     c.drawCentredString(cx, height - 187, hospital_line2)
 
     _draw_spaced_centered(c, "CERTIFICATE", "Times-Bold", 42, cx, height - 246, 4.5, NAVY)
-    _draw_spaced_centered(c, f"OF {training_type.upper()}", "Helvetica-Bold", 11.5, cx, height - 272, 2.2, GOLD)
+    _draw_spaced_centered(c, f"OF {training_type.upper()}", "Helvetica-Bold", 11.5, cx, height - 272, 2.2,HexColor("#6B3E26"))
 
     c.setFillColorRGB(*INK)
     c.setFont("Times-Italic", 15)
