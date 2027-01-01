@@ -320,8 +320,51 @@ body{
 .quick-dropzone:hover{ border-color:var(--secondary); background:rgba(45,106,79,0.09); }
 
 /* Add Student — sectioned cards instead of one flat row */
-.as-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
-.as-full{ grid-column:1 / -1; }
+/* ROOT-CAUSE FIX. `.input` carries `flex:1 1 160px` so inputs get a minimum WIDTH inside horizontal rows.
+   Inside a .form-field the layout is a COLUMN, where that same 160px becomes the minimum HEIGHT — which is why
+   every field on the page (Add Student, Create Batch, Events, Quick Certificate, the media pop-up) was 160px tall. */
+.form-field > .input, .form-field > select, .form-field > textarea{ flex:0 0 auto; width:100%; }
+
+/* Phones: text fields must be 16px or iOS Safari zooms the whole page when you tap one. The page already tried this
+   (at the top of the stylesheet) but the later base `.input{font-size:13.5px}` overrode it — so it never applied. */
+@media (max-width:980px){
+  .input, select.input, .table-toolbar .search, .form-field > .input{ font-size:16px; }
+}
+
+/* Add Student — a slide-in panel (right side on desktop, bottom sheet on phones) */
+.as-launch{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:16px 20px; }
+.as-launch-text{ display:flex; flex-direction:column; gap:3px; font-size:13.5px; flex:1 1 280px; }
+.as-launch-text span{ color:var(--ink-soft); font-size:12.5px; }
+.as-scrim{ position:fixed; inset:0; background:rgba(8,16,12,.45); opacity:0; pointer-events:none; transition:.25s; z-index:140; }
+.as-scrim.show{ opacity:1; pointer-events:auto; }
+body.as-lock{ overflow:hidden; }
+.as-drawer{
+  position:fixed; top:0; right:0; bottom:0; width:560px; max-width:100vw; z-index:150; margin:0;
+  display:flex; flex-direction:column; background:var(--bg); box-shadow:-12px 0 40px rgba(0,0,0,.25);
+  transform:translateX(105%); transition:transform .3s; visibility:hidden;
+}
+.as-drawer.open{ transform:none; visibility:visible; }
+.as-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:16px 20px 12px; border-bottom:1px solid var(--line); }
+.as-head h3{ margin:0; font-family:var(--font-display); font-size:19px; color:var(--ink); }
+.as-sub{ font-size:12.5px; color:var(--ink-soft); margin-top:3px; }
+.as-close{ border:none; background:rgba(18,39,30,.08); color:var(--ink); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:15px; flex-shrink:0; min-height:auto; min-width:auto; }
+.as-body{ flex:1; overflow-y:auto; padding:6px 20px 16px; }
+.as-foot{ display:flex; gap:10px; justify-content:flex-end; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--bg); }
+.as-grid{ display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+.as-grid > .form-field{ min-width:0; }
+.as-c2{ grid-column:span 2; } .as-c3{ grid-column:span 3; } .as-c4{ grid-column:span 4; } .as-c6{ grid-column:1 / -1; }
+.as-label{ grid-column:1 / -1; margin:10px 0 -4px; font-size:11px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; color:var(--secondary); }
+.as-label:first-child{ margin-top:6px; }
+.as-grid .input{ padding:10px 12px; }
+.as-photo{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.as-photo-preview.sm{ width:52px; height:52px; font-size:20px; }
+@media (max-width:640px){
+  .as-drawer{ top:auto; height:94vh; width:100%; border-radius:22px 22px 0 0; transform:translateY(105%); }
+  .as-drawer.open{ transform:none; }
+  .as-grid > .form-field{ grid-column:1 / -1; }
+  .as-grid > .as-m3{ grid-column:span 3; }
+  .as-foot .btn{ flex:1; }
+}
 
 /* Compact category picker for the Add Media modal */
 .cat-tile-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); gap:8px; margin-top:6px; }
@@ -678,24 +721,31 @@ body{
       </div>
       <div class="empty-state card glass" id="bfEmpty" style="display:none;"><i data-feather="calendar"></i><span id="bfEmptyText">No batches found for that period.</span></div>
 
+      {% if batch_list|length == 0 %}
+        <div class="empty-state card glass">
+          <i data-feather="calendar"></i>
+          No batches yet — create one above using the "Create Batch" form to get started.
+        </div>
+      {% endif %}
+
       {% for b in batch_list %}
-      {% set cap = b.capacity %}
-      {% set filled = b.filled_slots %}
-      {% set taken = filled %}
-      {% set occ = ((taken / cap * 100) | round(0, 'floor')) if cap > 0 else 0 %}
-      {% set pending = b.pending_students|default([]) %}
-      {% set approved = b.approved_students|default([]) %}
-      {% set completed = b.completed_students|default([]) %}
+        {% set cap = b.male_cap + b.female_cap %}
+        {% set filled = b.filled_count %}
+        {% set taken = b.male_taken + b.female_taken %}
+        {% set occ = ((taken / cap * 100) | round(0, 'floor')) if cap > 0 else 0 %}
+        {% set pending = b.pending_students|default([]) %}
+        {% set approved = b.approved_students|default([]) %}
+        {% set completed = b.completed_students|default([]) %}
 
         <div class="wf-batch card glass{% if b.has_ended %} is-ended{% endif %}" data-batch-id="{{ b.id }}"
              data-cap="{{ cap }}" data-filled="{{ filled }}" data-male-left="{{ b.male_left }}" data-female-left="{{ b.female_left }}"
              data-ended="{{ 1 if b.has_ended else 0 }}" data-history="{{ 1 if b.in_history else 0 }}" data-year="{{ b.year }}" data-month="{{ b.month }}"
-             data-start="{{ b.start_date }}" data-end="{{ b.end_date }}" data-male-cap="{{ b.SEATS_PER_GENDER}}" data-female-cap="{{ b.SEATS_PER_GENDER}}"
+             data-start="{{ b.start_date }}" data-end="{{ b.end_date }}" data-male-cap="{{ b.male_cap }}" data-female-cap="{{ b.female_cap }}"
              data-male-taken="{{ b.male_taken }}" data-female-taken="{{ b.female_taken }}"{% if b.in_history %} style="display:none;"{% endif %}>
           <div class="wf-head" onclick="toggleBatchPanel({{ b.id }})">
             <div>
               <div class="batch-title">📅 {{ b.start_display|default('—') }} → {{ b.end_display|default('—') }}</div>
-              <div class="wf-sub">Capacity {{ cap }} (♂ {{ b.SEATS_PER_GENDER}} · ♀ {{ b.SEATS_PER_GENDER}}) · Filled {{ filled }} · ♂ {{ b.male_left }} left · ♀ {{ b.female_left }} left{% if b.has_ended %} · 🏁 Ended{% endif %}{% if not b.is_active %} · 🚫 Blocked{% endif %}</div>
+              <div class="wf-sub">Capacity {{ cap }} (♂ {{ b.male_cap }} · ♀ {{ b.female_cap }}) · Filled {{ filled }} · ♂ {{ b.male_left }} left · ♀ {{ b.female_left }} left{% if b.has_ended %} · 🏁 Ended{% endif %}{% if not b.is_active %} · 🚫 Blocked{% endif %}</div>
               <div class="wf-occ" title="{{ occ|int }}% of regular seats filled"><span class="{{ 'full' if occ >= 100 else '' }}" style="width:{{ [occ, 100]|min|int }}%"></span></div>
             </div>
             <div class="wf-head-right">
@@ -811,59 +861,52 @@ body{
     <section class="page-section" id="add-student">
       <div class="section-title">Add Student to Batch</div>
       <p class="section-sub">For walk-in or extra trainees who show up even after a batch is already full online. They get their own seat label (e.g. MX1, FX1) so they never collide with the normal seats.</p>
+      <div class="card glass as-launch">
+        <div class="as-launch-text"><b>Adding someone who didn't register online?</b>
+          <span>Opens a short form beside this page. Or tap <b>＋ Student</b> on any batch card to start with that batch already chosen.</span></div>
+        <button type="button" class="btn btn-green" id="asOpenBtn" onclick="openAddStudent()"><i data-feather="user-plus"></i> Add Student</button>
+      </div>
+    </section>
 
-      <form action="/admin/add_student" method="POST" enctype="multipart/form-data" id="addStudentForm">
+    <div class="as-scrim" id="asScrim" onclick="closeAddStudent()"></div>
+    <form class="as-drawer" id="addStudentForm" action="/admin/add_student" method="POST" enctype="multipart/form-data" aria-hidden="true" aria-labelledby="asTitle">
+      <div class="as-head">
+        <div><h3 id="asTitle">Add Student</h3><div class="as-sub" id="asBatchHint">Walk-in / extra seat</div></div>
+        <button type="button" class="as-close" onclick="closeAddStudent()" aria-label="Close">✕</button>
+      </div>
 
-        <div class="card glass" style="padding:18px; margin-bottom:14px;">
-          <h3 style="margin-bottom:14px;"><i data-feather="user"></i> Personal Details</h3>
-          <div class="as-grid">
-            <div class="form-field as-full"><label>Full Name</label><input type="text" name="name" class="input" required></div>
-            <div class="form-field"><label>Date of Birth</label><input type="date" name="dob" id="asDob" class="input" required></div>
-            <div class="form-field"><label>Age (auto-calculated)</label><input type="text" id="asAge" class="input" readonly placeholder="—" style="background:rgba(18,39,30,.05); color:var(--ink-soft); font-weight:700;"></div>
-            <div class="form-field">
-              <label>Gender</label>
-              <select name="gender" class="input" required>
-                <option value="">Select</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-              </select>
-            </div>
-            <div class="form-field as-full">
-              <label>Student Photo <span style="font-weight:500;">(optional — appears on their certificate)</span></label>
-              <div class="as-photo">
-                <div class="as-photo-preview" id="asPhotoPreview">👤</div>
-                <div class="as-photo-actions">
-                  <input type="file" name="student_photo" id="asPhoto" accept="image/png,image/jpeg,image/webp" style="display:none;">
-                  <button type="button" class="btn btn-ghost" id="asPhotoPick"><i data-feather="camera"></i> Choose photo</button>
-                  <button type="button" class="btn btn-ghost" id="asPhotoClear" style="display:none;">Remove</button>
-                  <small id="asPhotoName">JPG, PNG or WEBP · max 5 MB</small>
-                </div>
+      <div class="as-body">
+        <div class="as-grid">
+          <div class="as-label">Personal</div>
+          <div class="form-field as-c6"><label>Full name</label><input type="text" name="name" class="input" required autocomplete="off"></div>
+          <div class="form-field as-c2 as-m3"><label>Date of birth</label><input type="date" name="dob" id="asDob" class="input" required></div>
+          <div class="form-field as-c2 as-m3"><label>Age</label><input type="text" id="asAge" class="input" readonly tabindex="-1" placeholder="Auto" style="background:rgba(18,39,30,.05); color:var(--ink-soft); font-weight:700;"></div>
+          <div class="form-field as-c2">
+            <label>Gender</label>
+            <select name="gender" class="input" required><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select>
+          </div>
+          <div class="form-field as-c6">
+            <label>Photo <span style="font-weight:500;">(optional — appears on their certificate)</span></label>
+            <div class="as-photo">
+              <div class="as-photo-preview sm" id="asPhotoPreview">👤</div>
+              <div class="as-photo-actions">
+                <input type="file" name="student_photo" id="asPhoto" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                <button type="button" class="btn btn-ghost" id="asPhotoPick"><i data-feather="camera"></i> Choose photo</button>
+                <button type="button" class="btn btn-ghost" id="asPhotoClear" style="display:none;">Remove</button>
+                <small id="asPhotoName">JPG, PNG or WEBP · max 5 MB</small>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="card glass" style="padding:18px; margin-bottom:14px;">
-          <h3 style="margin-bottom:14px;"><i data-feather="phone"></i> Contact</h3>
-          <div class="as-grid">
-            <div class="form-field"><label>Email</label><input type="email" name="email" class="input"></div>
-            <div class="form-field"><label>Phone</label><input type="text" name="phone" class="input"></div>
-          </div>
-        </div>
+          <div class="as-label">Contact &amp; education</div>
+          <div class="form-field as-c3"><label>Email</label><input type="email" name="email" class="input"></div>
+          <div class="form-field as-c3"><label>Phone</label><input type="text" name="phone" class="input" inputmode="tel"></div>
+          <div class="form-field as-c6"><label>College</label><input type="text" name="college" class="input"></div>
 
-        <div class="card glass" style="padding:18px; margin-bottom:14px;">
-          <h3 style="margin-bottom:14px;"><i data-feather="book-open"></i> Education</h3>
-          <div class="as-grid">
-            <div class="form-field as-full"><label>College</label><input type="text" name="college" class="input"></div>
-          </div>
-        </div>
-
-        <div class="card glass" style="padding:18px; margin-bottom:16px;">
-          <h3 style="margin-bottom:14px;"><i data-feather="calendar"></i> Batch &amp; Payment</h3>
-          <div class="as-grid">
-            <div class="form-field">
-              <label>Batch (any, even full ones)</label>
-              <select name="batch_id" id="asBatch" class="input" required>
+          <div class="as-label">Batch &amp; payment</div>
+          <div class="form-field as-c4">
+            <label>Batch (any, even full ones)</label>
+            <select name="batch_id" id="asBatch" class="input" required>
                 <option value="">Select batch</option>
                 <optgroup label="Current &amp; upcoming">
                 {% for b in batches if not b.has_ended %}
@@ -876,20 +919,19 @@ body{
                 {% endfor %}
                 </optgroup>
               </select>
-            </div>
-            <div class="form-field">
-              <label>Payment Status</label>
-              <select name="payment_status" class="input">
-                <option value="Pending">Pending</option>
-                <option value="Paid">Paid</option>
-              </select>
-            </div>
+          </div>
+          <div class="form-field as-c2">
+            <label>Payment</label>
+            <select name="payment_status" class="input"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
           </div>
         </div>
+      </div>
 
+      <div class="as-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAddStudent()">Cancel</button>
         <button class="btn btn-green" type="submit"><i data-feather="user-plus"></i> Add Student</button>
-      </form>
-    </section>
+      </div>
+    </form>
 
     <!-- MEDIA LIBRARY -->
     <section class="page-section" id="media">
@@ -1032,12 +1074,14 @@ body{
 
       <div class="card glass" style="padding:18px;">
         <h3><i data-feather="user-check"></i> Quick Certificate (no student record needed)</h3>
-        <p style="font-size:13px; color:var(--ink-soft); margin:0 0 12px;">For trainers, guest faculty, or anyone outside the normal registration system — just type a name.</p>
-        <form action="/admin/quick_certificate" method="POST" target="_blank" class="form-row">
+        <p style="font-size:13px; color:var(--ink-soft); margin:0 0 6px;">For trainers, guest faculty, or anyone outside the normal registration system — just type a name. Add a photo if you want it on the certificate.</p>
+        <p style="font-size:12px; color:var(--ink-soft); margin:0 0 12px;">ℹ️ The photo is used once and <b>not saved</b>. A quick certificate has <b>no QR code</b>, so it can't be verified online — for a trainee who should have a verifiable certificate, use <b>Add Student</b> (you can pick an ended batch).</p>
+        <form action="/admin/quick_certificate" method="POST" enctype="multipart/form-data" target="_blank" class="form-row">
           <div class="form-field"><label>Name</label><input type="text" name="name" class="input" required style="min-width:200px;"></div>
           <div class="form-field"><label>Training / Role</label><input type="text" name="training_type" class="input" placeholder="Ayurvedic Internship Training" style="min-width:220px;"></div>
           <div class="form-field"><label>From</label><input type="text" name="batch_start" class="input" placeholder="e.g. 01-Jul-2026" style="max-width:150px;"></div>
           <div class="form-field"><label>To</label><input type="text" name="batch_end" class="input" placeholder="e.g. 31-Jul-2026" style="max-width:150px;"></div>
+          <div class="form-field"><label>Photo <span style="font-weight:500;">(optional)</span></label><input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="input" style="max-width:230px; padding:8px 10px;"></div>
           <button class="btn btn-gold" type="submit" style="align-self:flex-end;"><i data-feather="award"></i> Generate Certificate</button>
         </form>
       </div>
@@ -1643,7 +1687,7 @@ window.openEditBatchModal = function(id){
     rememberWorkflowState(id, 'pending');
     sessionStorage.setItem('wfFlash', JSON.stringify({
       icon: 'success', title: 'Batch updated',
-      text: 'Seats: ♂ ' + r.value.SEATS_PER_GENDER+ ' · ♀ ' + r.value.SEATS_PER_GENDER+ ' (total ' + r.value.capacity + ')'
+      text: 'Seats: ♂ ' + r.value.male_cap + ' · ♀ ' + r.value.female_cap + ' (total ' + r.value.capacity + ')'
     }));
     location.reload();
   });
@@ -1944,20 +1988,50 @@ function closeProfileDrawer(){
   document.getElementById('wfDrawer').classList.remove('open');
   document.getElementById('wfScrim').classList.remove('show');
 }
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeProfileDrawer(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeProfileDrawer(); closeAddStudent(); } });
 
 /* =========================================================
    ADD STUDENT — jump from a batch, photo upload, and coming back
 ========================================================= */
-function addStudentToBatch(batchId){
+function updateAddStudentHint(){
+  const sel = document.getElementById('asBatch'), hint = document.getElementById('asBatchHint');
+  if (!sel || !hint) return;
+  const opt = sel.options[sel.selectedIndex];
+  hint.textContent = sel.value && opt ? 'Adding to: ' + opt.textContent.trim() : 'Walk-in / extra seat';
+}
+
+function openAddStudent(batchId){
+  const form = document.getElementById('addStudentForm'), scrim = document.getElementById('asScrim'), sel = document.getElementById('asBatch');
+  if (!form) return;
+  if (batchId && sel) sel.value = String(batchId);          // batch already chosen when opened from a batch card
+  updateAddStudentHint();
+  form.classList.add('open'); scrim.classList.add('show'); form.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('as-lock');
+  setTimeout(function(){ const n = form.querySelector('input[name="name"]'); if (n) n.focus({ preventScroll: true }); }, 300);
+}
+
+function closeAddStudent(){
+  const form = document.getElementById('addStudentForm'), scrim = document.getElementById('asScrim');
+  if (!form) return;
+  form.classList.remove('open'); scrim.classList.remove('show'); form.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('as-lock');
+}
+
+(function wireAddStudent(){
   const sel = document.getElementById('asBatch');
-  const sec = document.getElementById('add-student');
-  if (!sel || !sec) return;
-  sel.value = String(batchId);                       // batch is already chosen for them
-  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (sel) sel.addEventListener('change', updateAddStudentHint);
+  // sidebar "Add Student" and the Quick Actions card open the panel instead of scrolling to a long form
+  document.querySelectorAll('a[href="#add-student"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); openAddStudent(); });
+  });
+})();
+
+function addStudentToBatch(batchId){
+  openAddStudent(batchId);
+  const sel = document.getElementById('asBatch');
+  if (!sel) return;
   const field = sel.closest('.form-field');
   field.classList.remove('flash-highlight'); void field.offsetWidth; field.classList.add('flash-highlight');
-  setTimeout(function(){ const n = document.querySelector('#addStudentForm input[name="name"]'); if (n) n.focus({ preventScroll: true }); }, 450);
 }
 
 (function studentPhoto(){
@@ -2008,7 +2082,7 @@ function addStudentToBatch(batchId){
   const p = new URLSearchParams(location.search);
   const err = p.get('add_error');
   const open = p.get('open_batch');
-  if (err) Swal.fire({ icon: 'error', title: "Couldn't add student", text: err });
+  if (err) Swal.fire({ icon: 'error', title: "Couldn't add student", text: err }).then(function(){ openAddStudent(); });
   if (open && document.getElementById('panel-' + open)) {
     revealBatch(open);
     toggleBatchPanel(open, true);
