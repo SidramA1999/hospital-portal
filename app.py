@@ -2588,9 +2588,9 @@ def draw_certificate(
     body_text = (
     f"has successfully completed a hands-on training programme in "
     f"{training_type} under the expert guidance of "
-    f'<b>{doctor_name}, {doctor_cred}</b>, at '
-    f'<b>{hospital_line1.rstrip(",").title()}, '
-    f'{hospital_line2.title()}</b>, during the period from '
+    f'{doctor_name}, {doctor_cred}, at '
+    f'{hospital_line1.rstrip(",").title()}, '
+    f'{hospital_line2.title()}, during the period from '
     f"{batch_start} to {batch_end}. "
     f"The training provided in-depth exposure to classical Ayurveda "
     f"procedures and patient care, enhancing practical knowledge "
