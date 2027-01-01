@@ -2594,16 +2594,46 @@ def draw_certificate(
         f"Ayurveda procedures and Patient care, enhancing one's own Practical knowledge "
         f"and Clinical skills."
     )
+        # Certificate paragraph - justified alignment
     c.setFillColorRGB(*INK)
-    body_font, body_size = "Helvetica", 11.5
-    c.setFont(body_font, body_size)
-    body_max_width = width - 2 * inner - 130   # generous side margins, well clear of the border
-    body_lines = _wrap_text(c, body_text, body_font, body_size, body_max_width)
+
+    body_font = "Helvetica"
+    body_size = 13.5
+    leading = 21
+
+    body_max_width = width - 2 * inner - 100
+
+    body_lines = _wrap_text(
+        c, body_text, body_font, body_size, body_max_width
+    )
 
     y = height - 375
-    for line in body_lines:
-        c.drawCentredString(cx, y, line)
-        y -= 17.5
+
+    for i, line in enumerate(body_lines):
+        c.setFont(body_font, body_size)
+
+        # Justify all lines except the last
+        if i < len(body_lines) - 1 and " " in line:
+            words = line.split()
+            text_width = sum(
+                c.stringWidth(word, body_font, body_size)
+                for word in words
+            )
+
+            space_width = (
+                body_max_width - text_width
+            ) / (len(words) - 1)
+
+            x = cx - body_max_width / 2
+
+            for word in words:
+                c.drawString(x, y, word)
+                x += c.stringWidth(word, body_font, body_size) + space_width
+
+        else:
+            c.drawCentredString(cx, y, line)
+
+        y -= leading
 
     # =========================================================
     # FOOTER — two balanced columns instead of everything stacked left.
