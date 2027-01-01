@@ -2586,15 +2586,16 @@ def draw_certificate(
     c.setLineWidth(0.8)
     c.line(cx - nw / 2 - 24, height - 350, cx + nw / 2 + 24, height - 350)
     body_text = (
-        f"has successfully completed a hands-on training programme in "
-        f"{training_type} under the expert guidance of {doctor_name}, "
-        f"{doctor_cred}, at {hospital_line1.rstrip(',').title()}, "
-        f"{hospital_line2.title()}, during the period from "
-        f"{batch_start} to {batch_end}. "
-        f"The training provided in-depth exposure to classical Ayurveda "
-        f"procedures and patient care, enhancing practical knowledge "
-        f"and clinical skills."
-        )
+    f"has successfully completed a hands-on training programme in "
+    f"{training_type} under the expert guidance of "
+    f'<b>{doctor_name}, {doctor_cred}</b>, at '
+    f'<b>{hospital_line1.rstrip(",").title()}, '
+    f'{hospital_line2.title()}</b>, during the period from '
+    f"{batch_start} to {batch_end}. "
+    f"The training provided in-depth exposure to classical Ayurveda "
+    f"procedures and patient care, enhancing practical knowledge "
+    f"and clinical skills."
+    )
         # Certificate paragraph - justified alignment
     c.setFillColorRGB(*INK)
 
